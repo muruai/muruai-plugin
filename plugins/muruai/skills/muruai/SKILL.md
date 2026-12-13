@@ -5,7 +5,7 @@ description: 무루아이(muruai.com) 자료를 찾고, 고치고, 만들 때 �
 
 # 무루아이
 
-플러그인 버전: 0.4.1
+플러그인 버전: 0.4.2
 
 위 줄은 이 플러그인의 설치 버전이다. 무루아이 tool에 `plugin_update`가 보이면 무루아이가 알려 주는 최신 버전과 비교해, 이 버전이 더 낮을 때만 9장대로 업데이트한다.
 
@@ -130,6 +130,8 @@ description: 무루아이(muruai.com) 자료를 찾고, 고치고, 만들 때 �
 
 - **PDF나 이미지에서 편집형 자료를 만들 때**는 코덱스에서 파일을 읽고 글·도형·그림을 분리한다. `create_document`로 연결된 선생님 계정에 빈 자료를 만들고 필요한 그림만 `upload_image`의 `placement: "editable_pages"`로 올린다. 올린 그림은 `add_pages`에서 글·도형과 함께 배치한다. 쪽을 붙이기 전에 `expectedPageCount`에 현재 쪽 수를 넣는다. 자세한 순서는 [편집형 자료 저장](references/images.md#파일로-편집형-자료-저장)을 따른다.
 - **그림만 새 쪽으로 넣거나 기존 그림을 바꿀 때**는 `upload_image`로 올린 뒤 `import_uploaded_images`를 부른다. 기존 그림 칸 하나는 `elementId`를 준다. 새 자리에 놓을 때는 `edit_document`의 `add_image`로 빈 그림 칸을 만든 뒤 그 요소 ID를 쓴다.
+- 모든 그림은 올리기 전에 WebP로 준비한다. JPEG는 사진 방향을 먼저 맞춘다. PNG·JPEG는 결과의 명령으로 품질 85로 변환하고, 이미 WebP인 그림은 그대로 올린다. 원본의 확장자만 바꾸거나 변환을 건너뛰지 않는다.
+- 편집형 그림에서 `existing=true`가 나오거나 전송 도중 실패한 경우, 또는 선생님이 새 링크를 요청하면 같은 자료에 `sessionId` 없이 `upload_image`를 다시 부른다. 해당 묶음은 모두 새로 올리고 새 준비 번호만 쓴다.
 - 터미널에서 올리기 어려우면 결과의 웹 올리기 링크를 선생님에게 전달한다. 선생님이 올렸다고 하면 `upload_image` 결과의 다음 단계대로 이어 간다. [업로드 안내](references/images.md)
 
 ## 8. 개인정보
